@@ -15264,7 +15264,7 @@ h3.frontpage-subsectiontitle, .frontpage-subsectiontitle.h3 {
 }
 
 .inlinebtn {
-  display: inline;
+  display: inline !important;
 }
 
 .wpb_btn-container .wpb_btn {
