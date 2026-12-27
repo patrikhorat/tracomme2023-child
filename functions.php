@@ -98,52 +98,70 @@ function register_childtheme_menus() {
 
 
 
-/* Button Colors Selection */  
+
+/* Button Colors Selection */
 add_action( 'vc_after_init', 'change_vc_button_colors' );
- 
-function change_vc_button_colors() {
-	
-	//Get current values stored in the color param in "Call to Action" element
-		$param = WPBMap::getParam( 'vc_btn', 'color' );
-	
-	// New Button Styles
-		$param['value'][__( 'Tracomme White - Dark Blue', 'tracomme2023-child' )] = 'btn-tracomme-white-darkblue';
-		$param['value'][__( 'Tracomme White - Blue', 'tracomme2023-child' )] = 'btn-tracomme-white-blue';
-		$param['value'][__( 'Tracomme Black - Blue', 'tracomme2023-child' )] = 'btn-tracomme-black-blue';
-		$param['value'][__( 'Tracomme Blue - Dark Blue', 'tracomme2023-child' )] = 'btn-tracomme-blue-darkblue';
-		$param['value'][__( 'Tracomme Dark Blue - Blue', 'tracomme2023-child' )] = 'btn-tracomme-darkblue-blue';
-		$param['value'][__( 'Tracomme Light Grey - Blue', 'tracomme2023-child' )] = 'btn-tracomme-lightgrey-blue';
-		$param['value'][__( 'Tracomme Light Grey - Dark Blue', 'tracomme2023-child' )] = 'btn-tracomme-lightgrey-darkblue';
-	
-	// Remove colors not needed
-		unset($param['value']['Classic Grey']);
-		unset($param['value']['Classic Blue']);
-		unset($param['value']['Classic Turquoise']);
-		unset($param['value']['Classic Green']);
-		unset($param['value']['Classic Orange']);
-		unset($param['value']['Classic Red']);
-		unset($param['value']['Classic Black']);
-		unset($param['value']['Blue']);
-		unset($param['value']['Turquoise']);
-		unset($param['value']['Pink']);
-		unset($param['value']['Violet']);
-		unset($param['value']['Peacoc']);
-		unset($param['value']['Chino']);
-		unset($param['value']['Mulled Wine']);
-		unset($param['value']['Vista Blue']);
-		unset($param['value']['Black']);
-		unset($param['value']['Grey']);
-		unset($param['value']['Orange']);
-		unset($param['value']['Sky']);
-		unset($param['value']['Green']);
-		unset($param['value']['Juicy pink']);
-		unset($param['value']['Sandy brown']);
-		unset($param['value']['Purple']);
-		unset($param['value']['White']);
-	
-	// Finally "update" with the new values
-		vc_update_shortcode_param( 'vc_btn', $param );
+
+function change_vc_button_colors( $unused = '' ) {
+
+    // Get current values stored in the color param
+    $param = WPBMap::getParam( 'vc_btn', 'color' );
+
+    // Check whether WPBakery returned a valid parameter array
+    if ( ! is_array( $param ) ) {
+        return;
+    }
+
+    // Make sure the value array exists
+    if ( ! isset( $param['value'] ) || ! is_array( $param['value'] ) ) {
+        $param['value'] = array();
+    }
+
+    // New Button Styles
+    $param['value'][__( 'Tracomme White - Dark Blue', 'tracomme2023-child' )] = 'btn-tracomme-white-darkblue';
+    $param['value'][__( 'Tracomme White - Blue', 'tracomme2023-child' )] = 'btn-tracomme-white-blue';
+    $param['value'][__( 'Tracomme Black - Blue', 'tracomme2023-child' )] = 'btn-tracomme-black-blue';
+    $param['value'][__( 'Tracomme Blue - Dark Blue', 'tracomme2023-child' )] = 'btn-tracomme-blue-darkblue';
+    $param['value'][__( 'Tracomme Dark Blue - Blue', 'tracomme2023-child' )] = 'btn-tracomme-darkblue-blue';
+    $param['value'][__( 'Tracomme Light Grey - Blue', 'tracomme2023-child' )] = 'btn-tracomme-lightgrey-blue';
+    $param['value'][__( 'Tracomme Light Grey - Dark Blue', 'tracomme2023-child' )] = 'btn-tracomme-lightgrey-darkblue';
+
+    // Remove colors not needed
+    $remove_colors = array(
+        'Classic Grey',
+        'Classic Blue',
+        'Classic Turquoise',
+        'Classic Green',
+        'Classic Orange',
+        'Classic Red',
+        'Classic Black',
+        'Blue',
+        'Turquoise',
+        'Pink',
+        'Violet',
+        'Peacoc',
+        'Chino',
+        'Mulled Wine',
+        'Vista Blue',
+        'Black',
+        'Grey',
+        'Orange',
+        'Sky',
+        'Green',
+        'Juicy pink',
+        'Sandy brown',
+        'Purple',
+        'White'
+    );
+
+    foreach ( $remove_colors as $color ) {
+        unset( $param['value'][$color] );
+    }
+
+    // Update shortcode parameter
+    vc_update_shortcode_param( 'vc_btn', $param );
 }
+
 
 
 /* Events&Expertise Image */
