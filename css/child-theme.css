@@ -16546,24 +16546,38 @@ h1.produkte-single-h1-title, .produkte-single-h1-title.h1 {
 }
 
 /* Nur das definierte WPBakery Post Grid */
-.teaser-news-content-box .vc_pageable-slide-wrapper {
-  display: flex;
+/* News Boxen – gleiche Höhe auf Desktop und Tablet */
+@media (min-width: 768px) {
+  .teaser-news-content-box .vc_pageable-slide-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .teaser-news-content-box .vc_grid-item {
+    display: flex;
+  }
+  .teaser-news-content-box .vc_grid-item-mini {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .teaser-news-content-box .vc_gitem-zone-c {
+    flex-grow: 1;
+  }
 }
-
-.teaser-news-content-box .vc_grid-item {
-  display: flex;
+/* Mobile – normale Darstellung, eine Box pro Zeile */
+@media (max-width: 767px) {
+  .teaser-news-content-box .vc_pageable-slide-wrapper {
+    display: block;
+  }
+  .teaser-news-content-box .vc_grid-item,
+  .teaser-news-content-box .vc_grid-item-mini {
+    display: block;
+    height: auto;
+  }
+  .teaser-news-content-box .vc_gitem-zone-c {
+    flex-grow: initial;
+  }
 }
-
-.teaser-news-content-box .vc_grid-item-mini {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.teaser-news-content-box .vc_gitem-zone-c {
-  flex-grow: 1;
-}
-
 .has-blue-color,
 .has-blue-color:visited {
   color: #0d6efd;
