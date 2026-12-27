@@ -164,6 +164,21 @@ return '<div class="sharethis-container margin-bottom-16">
 add_shortcode('sharethiscenter16', 'sharethiscenter16_shortcode_func'); 
 
 
+/**
+ * ShareThis is only loaded on pages that show its share buttons.
+ *
+ * @return bool
+ */
+function tracomme2023_child_needs_sharethis() {
+	if ( is_singular( array( 'fachwissen', 'news-events', 'produkte' ) ) || is_post_type_archive( array( 'fachwissen', 'news-events' ) ) ) {
+		return true;
+	}
+
+	$content = is_singular() ? get_post()->post_content : '';
+	return has_shortcode( $content, 'sharethisleft16' ) || has_shortcode( $content, 'sharethiscenter16' );
+}
+
+
 // Child Theme Pagination
 if ( ! function_exists( 'tracomme2023child_pagination' ) ) {
 	/**
