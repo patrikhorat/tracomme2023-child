@@ -15271,6 +15271,15 @@ h3.frontpage-subsectiontitle, .frontpage-subsectiontitle.h3 {
   font-weight: 700 !important;
 }
 
+.styledark .wpb_btn-container a.wpb_btn {
+  color: var(--wpb-btn-color) !important;
+}
+
+.styledark .wpb_btn-container a.wpb_btn:hover,
+.styledark .wpb_btn-container a.wpb_btn:active {
+  color: var(--wpb-btn-hover-color) !important;
+}
+
 /* .vc_btn3-color-btn-tracomme-white-darkblue {
     background-color: #ffffff !important;
     border-color: transparent !important;
