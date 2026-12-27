@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="fachwissen-vorschaubild">
 			<?php //echo '<a href="'.esc_url( get_permalink() ).'" rel="bookmark">'; 
 			$fachwissen_file = get_post_meta($post->ID, "fachwissen_file", true);
-					echo '<a href="'.$fachwissen_file.'" rel="bookmark" target="_blank">'; 
+					echo '<a href="'.esc_url( $fachwissen_file ).'" rel="bookmark" target="_blank">'; 
 			?>
 			<?php echo get_the_post_thumbnail( $post->ID, 'fachwissen-archive-image' ); ?>
 			<?php echo '</a>'; ?>
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 				<header class="entry-header">
 				<?php
 				the_title(
-					sprintf( '<h3 class="fachwissen-title"><a href="%s" rel="bookmark" target="_blank">', $fachwissen_file ),
+					sprintf( '<h3 class="fachwissen-title"><a href="%s" rel="bookmark" target="_blank">', esc_url( $fachwissen_file ) ),
 					'</a></h3>'
 				);
 				?>

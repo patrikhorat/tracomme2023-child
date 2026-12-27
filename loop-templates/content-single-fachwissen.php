@@ -25,7 +25,7 @@ $fachwissen_file = get_post_meta($post->ID, 'fachwissen_file', true);
 
 	<header class="entry-header">
 		<div id="fachwissen-single-header-wrapper" class="entry-image-wrapper">
-			<div class="fachwissen-single-header-image" style="background-image: url(<?php echo get_the_post_thumbnail_url( $post->ID, 'fachwissen-archive-image' ); ?>)";>
+			<div class="fachwissen-single-header-image" style="background-image: url(<?php echo esc_url( get_the_post_thumbnail_url( $post->ID, 'fachwissen-archive-image' ) ); ?>)";>
 				<div class="fachwissen-single-image-overlay"></div>
 			</div>
 		</div>
@@ -36,12 +36,12 @@ $fachwissen_file = get_post_meta($post->ID, 'fachwissen_file', true);
 		<div class="entry-meta fachwissen-single-header-info-wrapper">
 			<div class="fachwissen-single-header-meta-infobox">
 				<div class="fachwissen-single-header-meta-info">
-					<div class="fachwissen-tag-single-page"><a href="<?php echo $archive_link; ?>" title="<?php echo $archive_title; ?>"><?php echo $archive_title; ?></a>
+					<div class="fachwissen-tag-single-page"><a href="<?php echo esc_url( $archive_link ); ?>" title="<?php echo esc_attr( $archive_title ); ?>"><?php echo esc_html( $archive_title ); ?></a>
 					</div>
 					<div class="fachwissen-single-header-meta-info">
 						<?php the_title( '<h1 class="entry-title fachwissen-single-h1-title">', '</h1>' ); ?>
 					</div>
-					<div class="fachwissen-tag-single-page"><a href="<?php echo $fachwissen_file; ?>" title="<?php esc_attr_e( 'Download PDF', 'tracomme2023-child' ); ?>"><?php esc_attr_e( 'Download PDF', 'tracomme2023-child' ); ?></a>
+					<div class="fachwissen-tag-single-page"><a href="<?php echo esc_url( $fachwissen_file ); ?>" title="<?php esc_attr_e( 'Download PDF', 'tracomme2023-child' ); ?>"><?php esc_attr_e( 'Download PDF', 'tracomme2023-child' ); ?></a>
 					</div>
 				</div>
 			</div>

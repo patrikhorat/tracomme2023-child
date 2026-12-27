@@ -29,10 +29,9 @@ $container = get_theme_mod( 'tracomme2023_container_type' );
             else {
                 $contentbox = get_page_by_path( 'footer', '', 'content-boxen' );
             }
-            $contentboxid = $contentbox->ID;
-            $post_contentbox = get_post($contentboxid);
-            $content_contentbox = $post_contentbox->post_content;
-            echo do_shortcode($content_contentbox);
+            if ( $contentbox ) {
+            	echo do_shortcode( $contentbox->post_content );
+            }
     
 	?>
 	
@@ -45,7 +44,7 @@ $container = get_theme_mod( 'tracomme2023_container_type' );
 </div><!-- #page -->
 
 <?php wp_footer(); ?>
-<script src="<?php echo get_stylesheet_directory_uri(); ?>/js/observers.js"></script>
+<script src="<?php echo esc_url( get_stylesheet_directory_uri() . '/js/observers.js?ver=' . tracomme2023_child_asset_version( '/js/observers.js' ) ); ?>"></script>
 </body>
 </html>
 

@@ -31,10 +31,10 @@ $archive_link = apply_filters('get_post_type_archive_link', $post_type );
 			$second_featured_image_id = get_post_meta(get_the_ID(), 'second_featured_image', true);
 				if ($second_featured_image_id) {
 					$second_featured_image_id_url = wp_get_attachment_image_url($second_featured_image_id, 'newsevents-single-image');
-					echo $second_featured_image_id_url;
+					echo esc_url( $second_featured_image_id_url );
 				}
 				else {
-					echo get_the_post_thumbnail_url( $post->ID, 'newsevents-single-image' );
+					echo esc_url( get_the_post_thumbnail_url( $post->ID, 'newsevents-single-image' ) );
 				};
 			?>
 			)";>
@@ -48,7 +48,7 @@ $archive_link = apply_filters('get_post_type_archive_link', $post_type );
 		<div class="entry-meta newsevents-single-header-info-wrapper">
 			<div class="newsevents-single-header-meta-infobox">
 				<div class="newsevents-single-header-meta-info">
-					<div class="newsevents-tag-single-page"><a href="/<?php echo $archive_link; ?>" title="<?php echo $archive_title; ?>"><?php echo $archive_title; ?></a>
+					<div class="newsevents-tag-single-page"><a href="<?php echo esc_url( '/' . $archive_link ); ?>" title="<?php echo esc_attr( $archive_title ); ?>"><?php echo esc_html( $archive_title ); ?></a>
 					</div>
 					<div class="newsevents-single-header-meta-info">
 						<?php the_title( '<h1 class="entry-title newsevents-single-h1-title">', '</h1>' ); ?>

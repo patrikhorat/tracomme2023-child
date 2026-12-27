@@ -8,11 +8,14 @@
 		}
 		let currenthash = location.hash;
 		let currentterm = getHashValue('tag');
+		let activeterm = null; // zuletzt angeforderter Begriff
 
 
 		$(window).on('hashchange', function(){
 			currenthash = location.hash;
 			currentterm = getHashValue('tag');
+			// Hash wurde durch den Klick selbst gesetzt: Begriff ist bereits angefordert
+			if( activeterm !== null && activeterm === ( currenthash ? currentterm : 'all-terms' ) ) { return; }
 			if( currenthash ) { $('a[data-term="' + currentterm +'"]').trigger('click');
 			}
 			else { 	$('a[data-term="all-terms"]').trigger('click'); }
@@ -108,6 +111,8 @@
 	        	'term' : $this.data('term'),
 	        	'qty'  : $this.closest('#container-async').data('paged'),
 	        };
+
+	        activeterm = String($params.term);
 
 	        // Run query
 	        get_posts($params);

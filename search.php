@@ -82,10 +82,9 @@ $container = get_theme_mod( 'tracomme2023_container_type' );
 				else {
 					$contentbox = get_page_by_path( 'teaser-newsevents', '', 'content-boxen' );
 				}
-				$contentboxid = $contentbox->ID;
-				$post_contentbox = get_post($contentboxid);
-				$content_contentbox = $post_contentbox->post_content;
-				echo do_shortcode($content_contentbox);
+				if ( $contentbox ) {
+					echo do_shortcode( $contentbox->post_content );
+				}
 				?>
 			</div>
 			</div><!-- .row -->

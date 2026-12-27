@@ -31,7 +31,7 @@ $produkt_subtitle = get_post_meta(get_the_ID(), 'produkt_subtitle', TRUE);
 					</div>
 					<?php the_title( '<h1 class="entry-title produkte-single-h1-title">', '</h1>' ); ?>
 					<?php 
-					if( !empty( $produkt_subtitle) ) : ?><div class="product-subtitle"><?echo $produkt_subtitle;?></div><? endif; ?>
+					if( !empty( $produkt_subtitle) ) : ?><div class="product-subtitle"><?php echo wp_kses_post( $produkt_subtitle ); ?></div><?php endif; ?>
 				</div>
 			</div>
 		</div>
@@ -56,7 +56,7 @@ $produkt_subtitle = get_post_meta(get_the_ID(), 'produkt_subtitle', TRUE);
 		<div class="entry-meta produkte-single-header-info-wrapper">
 			<div class="produkte-single-header-meta-infobox">
 				<div class="produkte-single-header-meta-info">
-					<div class="produkte-tag-single-page-larger"><a href="<?php echo $herstellerlink; ?>" target="_blank"><?php esc_attr_e( 'Product Page Manufacturer', 'tracomme2023-child' ); ?></a></div>
+					<div class="produkte-tag-single-page-larger"><a href="<?php echo esc_url( $herstellerlink ); ?>" target="_blank"><?php esc_attr_e( 'Product Page Manufacturer', 'tracomme2023-child' ); ?></a></div>
 				</div>
 			</div>
 		</div>

@@ -36,10 +36,9 @@ $container = get_theme_mod( 'tracomme2023_container_type' );
 						else {
 							$contentboxerror = get_page_by_path( '404-error-page', '', 'content-boxen' );
 						}
-						$contentboxiderror = $contentboxerror->ID;
-						$post_contentboxerror = get_post($contentboxiderror);
-						$content_contentboxerror = $post_contentboxerror->post_content;
-						echo do_shortcode($content_contentboxerror);
+						if ( $contentboxerror ) {
+							echo do_shortcode( $contentboxerror->post_content );
+						}
 						?>
 					</div>
 					<div class="teaser-box">
@@ -55,10 +54,9 @@ $container = get_theme_mod( 'tracomme2023_container_type' );
 						else {
 							$contentbox = get_page_by_path( 'teaser-newsevents', '', 'content-boxen' );
 						}
-						$contentboxid = $contentbox->ID;
-						$post_contentbox = get_post($contentboxid);
-						$content_contentbox = $post_contentbox->post_content;
-						echo do_shortcode($content_contentbox);
+						if ( $contentbox ) {
+							echo do_shortcode( $contentbox->post_content );
+						}
 						?>
 					</div>
 				</main>

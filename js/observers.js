@@ -20,7 +20,10 @@ const ShrinkMenuObserver = new IntersectionObserver(function(
   });
 },
 ShrinkMenuOptions);
-ShrinkMenuObserver.observe(ShrinkMenu);
+// Nicht jede Seite (z.B. 404, Autor) enthält .shrinkstart
+if (logolocator && ShrinkMenu) {
+  ShrinkMenuObserver.observe(ShrinkMenu);
+}
 
 
 

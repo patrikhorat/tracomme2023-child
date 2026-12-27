@@ -25,21 +25,30 @@ add_action( 'wp_enqueue_scripts', 'tracomme2023_remove_scripts', 20 );
 
 
 /**
+ * Version for theme assets based on the file date, so browsers fetch changed files.
+ *
+ * @param string $file Path relative to the child theme directory, with leading slash.
+ * @return string
+ */
+function tracomme2023_child_asset_version( $file ) {
+	return wp_get_theme()->get( 'Version' ) . '.' . filemtime( get_stylesheet_directory() . $file );
+}
+
+
+
+/**
  * Enqueue our stylesheet and javascript file
  */
 function theme_enqueue_styles() {
-
-	// Get the theme data.
-	$the_theme = wp_get_theme();
 
 	$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 	// Grab asset urls.
 	$theme_styles  = "/css/child-theme{$suffix}.css";
 	$theme_scripts = "/js/child-theme{$suffix}.js";
 
-	wp_enqueue_style( 'child-tracomme2023-styles', get_stylesheet_directory_uri() . $theme_styles, array(), $the_theme->get( 'Version' ) );
+	wp_enqueue_style( 'child-tracomme2023-styles', get_stylesheet_directory_uri() . $theme_styles, array(), tracomme2023_child_asset_version( $theme_styles ) );
 	wp_enqueue_script( 'jquery' );
-	wp_enqueue_script( 'child-tracomme2023-scripts', get_stylesheet_directory_uri() . $theme_scripts, array(), $the_theme->get( 'Version' ), true );
+	wp_enqueue_script( 'child-tracomme2023-scripts', get_stylesheet_directory_uri() . $theme_scripts, array(), tracomme2023_child_asset_version( $theme_scripts ), true );
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -272,7 +281,7 @@ function tracomme_get_the_term_buttons_intern( $taxonomy ) {
 		$term_tag_objects = array();
 		foreach ( $terms as $term ) {
 			//$term_tag_objects[] = '<div class="produkte-tag-single-page">' . __( $term->name ) . '</div>';
-			$term_tag_objects[] = '<div class="produkte-tag-single-page"><a href="' . __( $term->description ). '">' . __( $term->name ) . '</a></div>';
+			$term_tag_objects[] = '<div class="produkte-tag-single-page"><a href="' . esc_url( __( $term->description ) ) . '">' . esc_html( __( $term->name ) ) . '</a></div>';
 		}				
 		$all_terms = join( '', $term_tag_objects );
 		echo __( $all_terms );
@@ -297,7 +306,7 @@ if ( ! function_exists( 'tracomme_get_the_term_buttons_extern' ) ) {
 			$term_tag_objects = array();
 			foreach ( $terms as $term ) {
 				//$term_tag_objects[] = '<div class="produkte-tag-single-page">' . __( $term->name ) . '</div>';
-				$term_tag_objects[] = '<div class="produkte-tag-single-page"><a href="' . __( $term->description ). '" target="_blank">' . __( $term->name ) . '</a></div>';
+				$term_tag_objects[] = '<div class="produkte-tag-single-page"><a href="' . esc_url( __( $term->description ) ) . '" target="_blank">' . esc_html( __( $term->name ) ) . '</a></div>';
 			}				
 			$all_terms = join( '', $term_tag_objects );
 			echo __( $all_terms );
@@ -308,7 +317,7 @@ if ( ! function_exists( 'tracomme_get_the_term_buttons_extern' ) ) {
 /* Sortierung Fachwissen Alphabetisch */
 add_action( 'pre_get_posts', 'my_change_sort_order'); 
 function my_change_sort_order($query){
-	if(is_post_type_archive( 'fachwissen' )):
+	if( ! is_admin() && $query->is_main_query() && $query->is_post_type_archive( 'fachwissen' ) ):
 		//If you wanted it for the archive of a custom post type use: is_post_type_archive( $post_type )
 		//Set the order ASC or DESC
 		$query->set( 'order', 'ASC' );
@@ -320,7 +329,7 @@ function my_change_sort_order($query){
 
 /* Pagination Fachwissen entfernen*/
 function remove_pagination_from_post_type( $query ) {
-    if ( is_post_type_archive( 'fachwissen' ) ) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_post_type_archive( 'fachwissen' ) ) {
         $query->set( 'posts_per_page', -1 );
         return;
     }
@@ -331,7 +340,7 @@ add_action( 'pre_get_posts', 'remove_pagination_from_post_type', 1 );
 
 function assets() {
 
-    wp_enqueue_script('tuts/js', get_stylesheet_directory_uri() . '/js/ajax-filter-post.js', ['jquery'], null, true);
+    wp_enqueue_script('tuts/js', get_stylesheet_directory_uri() . '/js/ajax-filter-post.js', ['jquery'], tracomme2023_child_asset_version( '/js/ajax-filter-post.js' ), true);
     wp_enqueue_script('tuts/js', get_stylesheet_directory_uri() . '/js/jquery.ba-hashchange.js', ['jquery'], null, true);
 
     wp_localize_script( 'tuts/js', 'bobz', array(
@@ -465,19 +474,19 @@ function vb_filter_posts_sc($atts) {
 
     if (count($terms)) :
         ob_start(); ?>
-            <div id="container-async" data-paged="<?php echo $a['per_page']; ?>" class="sc-ajax-filter">
+            <div id="container-async" data-paged="<?php echo esc_attr( $a['per_page'] ); ?>" class="sc-ajax-filter">
                 <ul class="nav-filter">
 					<li class="nav-filter-title"><?php esc_attr_e( 'Keywords', 'tracomme2023-child' ); ?>
 					</li>
 					<li>
-                        <a href="#" data-filter="<?= $terms[0]->taxonomy; ?>" data-term="all-terms" data-page="1">
+                        <a href="#" data-filter="<?php echo esc_attr( $terms[0]->taxonomy ); ?>" data-term="all-terms" data-page="1">
                             <?php esc_attr_e( 'Show all', 'tracomme2023-child' ); ?>
                         </a>
                     </li>
                     <?php foreach ($terms as $term) : ?>
                         <li<?php if ($term->term_id == $a['active']) :?> class="active"<?php endif; ?>>
-                            <a href="<?php echo get_term_link( $term, $term->taxonomy ); ?>" data-filter="<?php echo $term->taxonomy; ?>" data-term="<?php echo $term->slug; ?>" data-page="1">
-                                <?php echo $term->name; ?>
+                            <a href="<?php echo esc_url( get_term_link( $term, $term->taxonomy ) ); ?>" data-filter="<?php echo esc_attr( $term->taxonomy ); ?>" data-term="<?php echo esc_attr( $term->slug ); ?>" data-page="1">
+                                <?php echo esc_html( $term->name ); ?>
                             </a>
                         </li>
                     <?php endforeach; ?>
@@ -531,10 +540,10 @@ function custom_postimage_meta_box_func($post){
         $image_meta_val=get_post_meta( $post->ID, $meta_key, true);
         ?>
         <div class="custom_postimage_wrapper" id="<?php echo $meta_key; ?>_wrapper" style="margin-bottom:20px;">
-            <img src="<?php echo ($image_meta_val!=''?wp_get_attachment_image_src( $image_meta_val)[0]:''); ?>" style="width:100%;display: <?php echo ($image_meta_val!=''?'block':'none'); ?>" alt="">
+            <img src="<?php echo esc_url( $image_meta_val ? (string) wp_get_attachment_image_url( $image_meta_val ) : '' ); ?>" style="width:100%;display: <?php echo ($image_meta_val!=''?'block':'none'); ?>" alt="">
             <a class="addimage button" onclick="custom_postimage_add_image('<?php echo $meta_key; ?>');"><?php _e('add image','tracomme2023-child'); ?></a><br>
             <a class="removeimage" style="color:#a00;cursor:pointer;display: <?php echo ($image_meta_val!=''?'block':'none'); ?>" onclick="custom_postimage_remove_image('<?php echo $meta_key; ?>');"><?php _e('remove image','tracomme2023-child'); ?></a>
-            <input type="hidden" name="<?php echo $meta_key; ?>" id="<?php echo $meta_key; ?>" value="<?php echo $image_meta_val; ?>" />
+            <input type="hidden" name="<?php echo $meta_key; ?>" id="<?php echo $meta_key; ?>" value="<?php echo esc_attr( $image_meta_val ); ?>" />
         </div>
     <?php } ?>
     <script>
