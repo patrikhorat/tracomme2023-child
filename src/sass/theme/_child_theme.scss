@@ -297,7 +297,14 @@ h3.frontpage-subsectiontitle {
 }
 
 // Buttons
-.vc_btn3-color-btn-tracomme-white-darkblue {
+.inlinebtn {
+    display: inline;
+}
+.wpb_btn-container .wpb_btn {
+    font-weight: 700 !important;
+}
+
+/* .vc_btn3-color-btn-tracomme-white-darkblue {
     background-color: #ffffff !important;
     border-color: transparent !important;
     color: $secondary !important;
@@ -365,7 +372,7 @@ h3.frontpage-subsectiontitle {
     background-color: $secondary !important;
     color: #ffffff !important;
 }
-
+*/
 .read-more-link > .vc_btn3.vc_btn3-size-md {
     font-size: 0.75rem;
     font-weight: 700;

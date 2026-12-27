@@ -100,7 +100,7 @@ function register_childtheme_menus() {
 
 
 /* Button Colors Selection */
-add_action( 'vc_after_init', 'change_vc_button_colors' );
+/*add_action( 'vc_after_init', 'change_vc_button_colors' );
 
 function change_vc_button_colors( $unused = '' ) {
 
@@ -161,7 +161,7 @@ function change_vc_button_colors( $unused = '' ) {
     // Update shortcode parameter
     vc_update_shortcode_param( 'vc_btn', $param );
 }
-
+*/
 
 
 /* Events&Expertise Image */
